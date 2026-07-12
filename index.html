@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ROADBOOK Route 66 – Leslie Dugo</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Georgia,serif;background:#13202F;color:#fff;padding-bottom:40px;}
+.oswald{font-family:'Oswald',sans-serif;}
+.header{position:relative;overflow:hidden;min-height:220px;}
+.header svg.bg{position:absolute;inset:0;width:100%;height:100%;}
+.header-text{position:relative;z-index:2;padding:44px 32px 38px;}
+.header-sup{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:14px;}
+.header-title{font-family:'Oswald',sans-serif;font-size:clamp(30px,5vw,50px);font-weight:700;color:#E0A23B;line-height:1.05;margin-bottom:12px;}
+.header-bar{width:60px;height:3px;background:#C1392B;margin-bottom:16px;border-radius:2px;}
+.header-date{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:#fff;letter-spacing:.04em;}
+.header-sub{margin-top:10px;font-size:12px;color:rgba(255,255,255,.5);font-family:'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase;}
+.nav{display:flex;background:#1A2B3C;border-bottom:2px solid #2E4060;position:sticky;top:0;z-index:10;flex-wrap:wrap;}
+.nav-tab{flex:1 1 auto;padding:13px 8px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border:none;border-bottom:3px solid transparent;background:transparent;color:#7A90AA;cursor:pointer;}
+.nav-tab.active{border-bottom:3px solid #C1392B;color:#fff;}
+.content{max-width:720px;margin:0 auto;padding:18px 14px;}
+.tab-pane{display:none;}.tab-pane.active{display:block;}
+.card{background:#1E2A3A;border:1px solid #2E4060;border-radius:6px;padding:18px 20px;margin-bottom:16px;}
+.badge{display:inline-block;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:3px;color:#fff;font-weight:600;margin-right:5px;margin-bottom:3px;}
+.day-card{background:#1E2A3A;border:1px solid #2E4060;border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.day-header{width:100%;display:flex;align-items:center;gap:14px;padding:12px 16px;background:transparent;border:none;cursor:pointer;text-align:left;}
+.shield{flex-shrink:0;width:52px;height:58px;background:#C1392B;border-radius:6px;border:2px solid rgba(255,255,255,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:'Oswald',sans-serif;}
+.shield-lbl{font-size:8px;letter-spacing:.15em;opacity:.8;}
+.shield-num{font-size:24px;font-weight:700;line-height:1;}
+.day-meta{flex:1;min-width:0;}
+.day-date{font-size:12px;color:#7A90AA;font-family:'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;}
+.day-title{font-size:15px;font-weight:600;color:#fff;margin-top:2px;}
+.chevron{flex-shrink:0;transition:transform .15s;}
+.day-body{padding:0 16px 18px;border-top:1px solid #2E4060;display:none;}
+.day-body.open{display:block;}
+.section-head{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A90AA;font-weight:700;margin:14px 0 8px;}
+.hotel-card{display:flex;align-items:center;gap:10px;background:rgba(34,85,164,.15);border:1px solid #2255A4;border-radius:4px;padding:10px 14px;margin-top:14px;flex-wrap:wrap;}
+.hotel-info{flex:1;min-width:0;}
+.hotel-label{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#80A8E0;font-weight:700;margin-bottom:3px;}
+.hotel-name{font-size:13.5px;color:#fff;font-weight:600;}
+.hotel-addr{font-size:12px;color:#7A90AA;margin-top:2px;}
+.hotel-btn{display:inline-flex;align-items:center;gap:5px;background:transparent;border:1px solid #2255A4;border-radius:4px;padding:7px 12px;color:#80A8E0;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.step{border-radius:0 4px 4px 0;padding:8px 12px;margin-bottom:4px;border-left:3px solid #2255A4;}
+.step-top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;}
+.step-type{font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;margin-top:2px;}
+.step-label{font-size:13.5px;font-weight:600;color:#fff;flex:1;}
+.step-city{font-weight:400;color:#7A90AA;}
+.step-sub{font-size:12.5px;color:#7A90AA;margin-top:3px;}
+.step-info{font-size:12px;color:#A8C0D0;margin-top:4px;font-style:italic;}
+.step-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.tag{font-size:11px;padding:2px 7px;border-radius:3px;font-family:'Oswald',sans-serif;border:none;cursor:default;}
+.tag-prix{background:rgba(193,57,43,.2);color:#E87060;}
+.tag-duree{background:rgba(34,85,164,.2);color:#80A0D0;}
+.tag-horaires{background:rgba(42,125,90,.2);color:#60C090;}
+.tag-resa{background:rgba(224,162,59,.2);color:#E0A23B;cursor:pointer;}
+.travel-leg{display:flex;align-items:center;gap:8px;padding:3px 0 3px 8px;margin-bottom:3px;}
+.travel-line{width:1px;height:22px;background:#2E4060;margin-left:8px;}
+.travel-time{font-size:12px;color:#7A90AA;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.05em;}
+.maps-btn{display:inline-flex;align-items:center;background:transparent;border:none;padding:0;cursor:pointer;margin-left:6px;vertical-align:middle;}
+.gmaps-day-btn{display:flex;align-items:center;gap:8px;margin-top:14px;width:100%;padding:10px 16px;border-radius:4px;border:1px solid #2255A4;background:rgba(34,85,164,.12);color:#80A8E0;font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:left;}
+.bookings-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#13202F;border:none;cursor:pointer;border-top:1px solid #2E4060;margin-top:14px;}
+.bookings-body{padding:14px;border-top:1px solid #2E4060;display:none;}
+.bookings-body.open{display:block;}
+.booking-row{background:#13202F;border:1px solid #2E4060;border-radius:4px;padding:10px 12px;margin-bottom:8px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;}
+label.lbl{display:block;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#7A90AA;font-weight:600;margin-bottom:3px;}
+input,select,textarea{width:100%;font-family:Georgia,serif;font-size:13px;padding:6px 8px;border-radius:4px;border:1px solid #2E4060;background:#13202F;color:#fff;}
+textarea{min-height:90px;resize:vertical;line-height:1.6;}
+.btn-add{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:8px 14px;border-radius:4px;border:1px dashed #E0A23B;background:transparent;color:#E0A23B;cursor:pointer;width:100%;}
+.btn-del{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:4px 10px;border-radius:4px;border:1px solid #C1392B;background:transparent;color:#C1392B;cursor:pointer;}
+.badge-count{font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:#E0A23B;color:#fff;}
+.dbd-head{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A90AA;font-weight:700;margin:14px 0 6px;}
+.alert-card{background:#1E2A3A;border:1px solid #2E4060;border-left:4px solid #C1392B;border-radius:6px;padding:18px 20px;margin-bottom:16px;}
+.alert-title-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.alert-title{font-family:'Oswald',sans-serif;font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:#fff;margin:0;}
+.alert-body{font-size:14px;line-height:1.65;color:#C0D0E0;margin-bottom:10px;}
+.reco-box{background:#13202F;border-radius:4px;padding:10px 12px;}
+.reco-label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#E0A23B;margin-bottom:4px;font-weight:700;}
+.reco-text{font-size:13.5px;line-height:1.6;color:#C0D0E0;}
+.map-wrap{background:#1E2A3A;border:1px solid #2E4060;border-radius:6px;padding:12px;margin-bottom:16px;position:relative;}
+#map-svg{width:100%;display:block;cursor:grab;touch-action:none;}
+.map-reset{position:absolute;top:20px;right:20px;z-index:2;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:6px 10px;border-radius:3px;border:1px solid #2E4060;background:#13202F;color:#fff;cursor:pointer;}
+.btn-nav{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:7px 12px;border-radius:4px;border:1px solid #2E4060;background:#13202F;color:#fff;cursor:pointer;}
+.btn-nav:disabled{color:#7A90AA;opacity:.4;cursor:default;}
+.flex-end{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;}
+@media(max-width:480px){
+  .header-text{padding:32px 20px 28px;}
+  .content{padding:14px 10px;}
+  .grid3{grid-template-columns:1fr 1fr;}
+  .nav-tab{font-size:11px;padding:11px 4px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <svg class="bg" viewBox="0 0 680 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0D1F35"/><stop offset="40%" stop-color="#1A3A5C"/><stop offset="70%" stop-color="#B94A1A"/><stop offset="90%" stop-color="#E07A30"/><stop offset="100%" stop-color="#C05520"/></linearGradient>
+      <linearGradient id="hgrd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8B6340"/><stop offset="100%" stop-color="#4A3220"/></linearGradient>
+      <linearGradient id="hrd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A1510"/><stop offset="100%" stop-color="#2A2018"/></linearGradient>
+      <radialGradient id="hsb" cx="50%" cy="100%" r="60%"><stop offset="0%" stop-color="#FFD060" stop-opacity=".5"/><stop offset="100%" stop-color="#E07030" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7A3820"/><stop offset="100%" stop-color="#5A2810"/></linearGradient>
+      <linearGradient id="hm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6A3015"/><stop offset="100%" stop-color="#4A2008"/></linearGradient>
+      <linearGradient id="hov" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0D1F35" stop-opacity=".88"/><stop offset="50%" stop-color="#0D1F35" stop-opacity=".5"/><stop offset="100%" stop-color="#0D1F35" stop-opacity=".1"/></linearGradient>
+    </defs>
+    <rect width="680" height="320" fill="url(#hsky)"/>
+    <rect x="0" y="170" width="680" height="150" fill="url(#hsb)"/>
+    <circle cx="80" cy="30" r="1.2" fill="#FFF" opacity=".8"/><circle cx="140" cy="15" r="1" fill="#FFF" opacity=".6"/><circle cx="210" cy="45" r="1.5" fill="#FFF" opacity=".9"/><circle cx="310" cy="20" r="1" fill="#FFF" opacity=".7"/><circle cx="390" cy="35" r="1.2" fill="#FFF" opacity=".8"/><circle cx="480" cy="12" r="1" fill="#FFF" opacity=".6"/><circle cx="550" cy="40" r="1.5" fill="#FFF" opacity=".85"/><circle cx="30" cy="60" r=".9" fill="#FFF" opacity=".5"/><circle cx="440" cy="58" r=".9" fill="#FFF" opacity=".5"/>
+    <ellipse cx="500" cy="185" rx="45" ry="16" fill="#FFD060" opacity=".9"/>
+    <ellipse cx="500" cy="185" rx="32" ry="11" fill="#FFE890" opacity=".85"/>
+    <path d="M0,200 L60,200 L90,170 L130,165 L165,185 L200,185 L230,172 L270,168 L300,180 L340,178 L370,172 L410,165 L450,175 L490,178 L530,168 L570,162 L610,172 L645,178 L680,175 L680,210 L0,210 Z" fill="#4A2810" opacity=".7"/>
+    <path d="M0,215 L40,215 L80,195 L130,192 L160,205 L200,200 L250,188 L290,185 L330,198 L380,195 L420,188 L460,182 L500,192 L540,188 L580,178 L620,185 L660,192 L680,190 L680,220 L0,220 Z" fill="url(#hm1)" opacity=".85"/>
+    <path d="M0,240 L70,240 L110,218 L150,215 L180,228 L220,225 L260,215 L300,240 L340,240 L370,220 L400,216 L440,225 L470,238 L510,220 L560,215 L600,228 L640,235 L680,230 L680,245 L0,245 Z" fill="url(#hm2)"/>
+    <rect x="0" y="240" width="680" height="80" fill="url(#hgrd)"/>
+    <path d="M300,320 L325,240 L415,240 L440,320 Z" fill="url(#hrd)"/>
+    <path d="M368,310 L370,293" stroke="#E0A23B" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>
+    <path d="M369,282 L371,267" stroke="#E0A23B" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    <rect x="120" y="205" width="8" height="48" rx="3" fill="#1A2D1A"/><rect x="108" y="218" width="12" height="7" rx="3" fill="#1A2D1A"/>
+    <rect x="560" y="200" width="9" height="52" rx="3" fill="#1A2D1A"/><rect x="569" y="214" width="12" height="7" rx="3" fill="#1A2D1A"/>
+    <line x1="240" y1="175" x2="242" y2="300" stroke="#2A1A0A" stroke-width="2.5"/>
+    <line x1="224" y1="180" x2="258" y2="180" stroke="#2A1A0A" stroke-width="1.5"/>
+    <line x1="470" y1="175" x2="468" y2="300" stroke="#2A1A0A" stroke-width="2.5"/>
+    <line x1="454" y1="180" x2="484" y2="180" stroke="#2A1A0A" stroke-width="1.5"/>
+    <path d="M242,180 Q355,188 468,180" stroke="#1A0A00" stroke-width=".8" fill="none" opacity=".7"/>
+    <rect width="680" height="320" fill="url(#hov)"/>
+  </svg>
+  <div class="header-text">
+    <div class="header-sup">Coordinatrice Leslie Dugo</div>
+    <div class="header-title">ROADBOOK<br>Route 66</div>
+    <div class="header-bar"></div>
+    <div class="header-date">Du 18 juillet au 1 Aout 2026</div>
+    <div class="header-sub">Chicago &#9656; Los Angeles &middot; 15 jours / 14 nuits</div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-tab active" onclick="showTab('conseils')">Conseils</button>
+  <button class="nav-tab" onclick="showTab('programme')">Programme</button>
+  <button class="nav-tab" onclick="showTab('carte')">Carte</button>
+  <button class="nav-tab" onclick="showTab('pratique')">Infos</button>
+</div>
+
+<div class="content">
+
+<div id="tab-conseils" class="tab-pane active">
+  <p style="color:#7A90AA;font-size:14px;margin-bottom:18px;line-height:1.6;">Points de vigilance majeurs pour cette edition du voyage.</p>
+  <div class="alert-card">
+    <div class="alert-title-row"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#C1392B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg><h3 class="alert-title">Death Valley en plein ete (Jour 13)</h3></div>
+    <p class="alert-body">Death Valley depasse regulierement 45-50C en juillet-aout. Le NPS deconseille toute activite exterieure entre 10h et 18h.</p>
+    <div class="reco-box"><div class="reco-label">Recommandation</div><p class="reco-text">Depart depuis Las Vegas au plus tard a 6h00. Prevoir 4L d'eau/personne, chapeaux, creme solaire max. Aucune randonnee.</p></div>
+  </div>
+  <div class="alert-card">
+    <div class="alert-title-row"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#C1392B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM19 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM3 17v-4l2-5h12l3 5v4M5 8h11"/></svg><h3 class="alert-title">Prevenir une panne dans le desert</h3></div>
+    <p class="alert-body">La chaleur extreme accelere l'usure des pneus, batterie et systeme de refroidissement.</p>
+    <div class="reco-box"><div class="reco-label">Recommandation</div><p class="reco-text">Verifier la pression des pneus chaque matin, niveau de liquide de refroidissement. Faire le plein des que possible. Emporter 4-6L d'eau pour le moteur et les cables de demarrage.</p></div>
+  </div>
+  <div class="alert-card">
+    <div class="alert-title-row"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#C1392B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2-2-2 2-2-2 2-2z"/></svg><h3 class="alert-title">Entretien du vehicule</h3></div>
+    <p class="alert-body">Controle visuel rapide chaque matin (5 min) pour anticiper les incidents.</p>
+    <div class="reco-box"><div class="reco-label">Recommandation</div><p class="reco-text">Pression et etat des 4 pneus, niveau d'huile, liquide de refroidissement, voyants tableau de bord. Stationner a l'ombre quand possible.</p></div>
+  </div>
+  <div class="alert-card" style="border-left-color:#E0A23B;">
+    <h3 class="alert-title" style="margin-bottom:10px;">National Park Pass 2026</h3>
+    <p class="alert-body">Le pass annuel America the Beautiful coute 250 USD par vehicule pour les non-residents US.</p>
+    <div class="reco-box"><div class="reco-label">Recommandation</div><p class="reco-text">Ne JAMAIS mentionner que vous voyagez avec un tour-operateur a l'entree des parcs. Le detenteur du pass doit etre physiquement present avec son passeport.</p></div>
+  </div>
+  <div class="card" style="border-left:4px solid #E0A23B;">
+    <h3 style="font-family:'Oswald',sans-serif;font-size:16px;text-transform:uppercase;color:#fff;margin-bottom:10px;">Checklist pre-depart</h3>
+    <ul style="margin:0;padding-left:20px;">
+      <li style="font-size:13.5px;line-height:1.7;color:#C0D0E0;margin-bottom:4px;">Verifier les ESTA/visas de tous les participants.</li>
+      <li style="font-size:13.5px;line-height:1.7;color:#C0D0E0;margin-bottom:4px;">Souscrire l'assurance sante complete.</li>
+      <li style="font-size:13.5px;line-height:1.7;color:#C0D0E0;margin-bottom:4px;">Recharger la carte Revolut groupe (National Park Pass, 45 jours avant depart).</li>
+      <li style="font-size:13.5px;line-height:1.7;color:#C0D0E0;margin-bottom:4px;">Reserver: Grand Canyon (J11), Pool Party Wynn (J12), Stratosphere (J13).</li>
+      <li style="font-size:13.5px;line-height:1.7;color:#C0D0E0;margin-bottom:4px;">Creer le groupe WhatsApp ~15 jours avant depart.</li>
+      <li style="font-size:13.5px;line-height:1.7;color:#C0D0E0;margin-bottom:4px;">Verifier les vouchers Hertz (prise en charge J3, restitution J15 LAX).</li>
+    </ul>
+  </div>
+</div>
+
+<div id="tab-programme" class="tab-pane"><div id="days-container"></div></div>
+
+<div id="tab-carte" class="tab-pane">
+  <p style="color:#7A90AA;font-size:14px;margin-bottom:14px;line-height:1.6;">Pince pour zoomer, glisser pour deplacer.</p>
+  <div class="map-wrap"><button class="map-reset" onclick="resetMap()">Reinitialiser</button><svg id="map-svg" viewBox="0 0 2200 700"></svg></div>
+  <div id="map-day-card" class="card" style="border-left:4px solid #E0A23B;"></div>
+</div>
+
+<div id="tab-pratique" class="tab-pane">
+  <div class="card" style="border-left:4px solid #E0A23B;">
+    <h3 style="font-family:'Oswald',sans-serif;font-size:15px;text-transform:uppercase;color:#fff;margin-bottom:10px;">Hebergement & paiements</h3>
+    <ul style="margin:0;padding-left:20px;"><li style="font-size:13.5px;line-height:1.65;margin-bottom:4px;color:#C0D0E0;">Caution hotel (~50 USD/nuit) par carte personnelle – pas le Revolut WeRoad.</li><li style="font-size:13.5px;line-height:1.65;margin-bottom:4px;color:#C0D0E0;">Confirmer a l'arrivee que les chambres sont payees via le voucher WeRoad.</li></ul>
+  </div>
+  <div class="card" style="border-left:4px solid #E0A23B;">
+    <h3 style="font-family:'Oswald',sans-serif;font-size:15px;text-transform:uppercase;color:#fff;margin-bottom:10px;">Documents & sante</h3>
+    <ul style="margin:0;padding-left:20px;"><li style="font-size:13.5px;line-height:1.65;margin-bottom:4px;color:#C0D0E0;">ESTA obligatoire (sejour &lt; 90 jours) – demande 72h avant, frais 21 USD.</li><li style="font-size:13.5px;line-height:1.65;margin-bottom:4px;color:#C0D0E0;">Adresse ESTA: Four Points by Sheraton Los Angeles Westside.</li><li style="font-size:13.5px;line-height:1.65;margin-bottom:4px;color:#C0D0E0;">Assurance sante complete fortement recommandee.</li><li style="font-size:13.5px;line-height:1.65;margin-bottom:4px;color:#C0D0E0;">Passeport requis pour bars, clubs et magasins d'alcool.</li></ul>
+  </div>
+  <div class="card" style="border-left:4px solid #E0A23B;">
+    <h3 style="font-family:'Oswald',sans-serif;font-size:15px;text-transform:uppercase;color:#fff;margin-bottom:10px;">Contacts utiles</h3>
+    <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #2E4060;"><div style="font-weight:600;font-size:13.5px;color:#fff;">Travel Hub (DMC)</div><div style="font-size:13px;color:#C0D0E0;">Tel/WhatsApp: +1 646 269 7133</div></div>
+    <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #2E4060;"><div style="font-weight:600;font-size:13.5px;color:#fff;">Party Bus Las Vegas (J12)</div><div style="font-size:13px;color:#C0D0E0;">(702) 763-0058</div></div>
+    <div><div style="font-weight:600;font-size:13.5px;color:#fff;">Pool Party Wynn (J12)</div><div style="font-size:13px;color:#C0D0E0;">Brandon +1 702 759 65 93</div></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+var HOTELS={
+  1:{name:"Freehand Hotel",address:"19 E Ohio Street, Chicago, IL 60611",maps:"https://www.google.com/maps/search/19+E+Ohio+Street,+Chicago,+IL+60611"},
+  2:{name:"Freehand Hotel",address:"19 E Ohio Street, Chicago, IL 60611",maps:"https://www.google.com/maps/search/19+E+Ohio+Street,+Chicago,+IL+60611"},
+  3:{name:"Tru by Hilton St. Louis Downtown",address:"1221 Locust St, St. Louis, MO 63103",maps:"https://www.google.com/maps/search/1221+Locust+St,+St.+Louis,+MO+63103"},
+  4:{name:"Best Western Coach House",address:"2535 N Glenstone Ave, Springfield, MO 65803",maps:"https://www.google.com/maps/search/2535+N+Glenstone+Ave,+Springfield,+MO+65803"},
+  5:{name:"Country Inn & Suites by Radisson",address:"931 E Reno Ave, Oklahoma City, OK 73104",maps:"https://www.google.com/maps/search/931+E+Reno+Ave,+Oklahoma+City,+OK+73104"},
+  6:{name:"Big Texan Motel",address:"7701 Interstate 40 Access Rd, Amarillo, TX 79118",maps:"https://www.google.com/maps/search/7701+Interstate+40+Access+Rd,+Amarillo,+TX+79118"},
+  7:{name:"Inn at Santa Fe, SureStay Collection",address:"8376 Cerrillos Rd, Santa Fe, NM 87507",maps:"https://www.google.com/maps/search/8376+Cerrillos+Rd,+Santa+Fe,+NM+87507"},
+  8:{name:"Best Western Gallup West",address:"111 Twin Buttes Rd, Gallup, NM 87301",maps:"https://www.google.com/maps/search/111+Twin+Buttes+Rd,+Gallup,+NM+87301"},
+  9:{name:"GreenTree Inn of Holbrook",address:"2596 Navajo Blvd, Holbrook, AZ 86025",maps:"https://www.google.com/maps/search/2596+Navajo+Blvd,+Holbrook,+AZ+86025"},
+  10:{name:"Best Western Pony Soldier Inn & Suites",address:"3030 E Rte 66, Flagstaff, AZ 86004",maps:"https://www.google.com/maps/search/3030+E+Rte+66,+Flagstaff,+AZ+86004"},
+  11:{name:"Clarion Inn Kingman I-40 Route 66",address:"3129 E Andy Devine Ave, Kingman, AZ 86401",maps:"https://www.google.com/maps/search/3129+E+Andy+Devine+Ave,+Kingman,+AZ+86401"},
+  12:{name:"Excalibur Hotel & Casino",address:"3850 S Las Vegas Blvd, Las Vegas, NV 89109",maps:"https://www.google.com/maps/search/3850+S+Las+Vegas+Blvd,+Las+Vegas,+NV+89109"},
+  13:{name:"Excalibur Hotel & Casino",address:"3850 S Las Vegas Blvd, Las Vegas, NV 89109",maps:"https://www.google.com/maps/search/3850+S+Las+Vegas+Blvd,+Las+Vegas,+NV+89109"},
+  14:{name:"Four Points by Sheraton Los Angeles Westside",address:"5990 Green Valley Cir, Culver City, CA 90230",maps:"https://www.google.com/maps/search/5990+Green+Valley+Cir,+Culver+City,+CA+90230"}
+};
+
+var DAYS=[
+  {n:1,date:"Sam 18 juil.",title:"Bienvenue aux Etats-Unis",overnight:"Chicago",driveMiles:0,coords:[41.8781,-87.6298],steps:[
+    {type:"A",label:"Checking Hotel",info:"18h rdv hall de l'hotel"},
+    {type:"DI",label:"Crushed by Giants Brewing Company",sub:"Bar et restaurant – Brasserie artisanale",ville:"Chicago",maps:"https://www.google.com/maps/search/600+N+Michigan+Ave,+Chicago,+IL+60611"},
+    {type:"D",label:"Oak Street Beach Restaurant",sub:"Bar bord de plage",ville:"Chicago",maps:"https://www.google.com/maps/search/600+N+Michigan+Ave,+Chicago,+IL+60611"},
+  ]},
+  {n:2,date:"Dim 19 juil.",title:"Decouverte de Chicago",overnight:"Chicago",driveMiles:0,coords:[41.8781,-87.6298],steps:[
+    {type:"A",label:"Visite Guide Chicago",sub:"Guide: Lojman Richard",ville:"Chicago",maps:"https://www.google.com/maps/search/77+E+Randolph+St,+Chicago,+IL+60602"},
+    {type:"A",label:"Randolph Street Market Festival",sub:"Marche aux puces",ville:"Chicago",maps:"https://www.google.com/maps/search/1341+W+Randolph+St,+Chicago,+IL+60607"},
+    {type:"A",label:"The Chicago Board Museum",ville:"Chicago",maps:"https://www.google.com/maps/search/2112+S+Michigan+Ave,+Chicago,+IL+60616"},
+    {type:"A",label:"Plage Oak Street Beach",ville:"Chicago"},
+    {type:"A",label:"Old town Chicago"},
+    {type:"A",label:"L'Observatoire John Hancock",sub:"Jolis Views",ville:"Chicago",maps:"https://www.google.com/maps/search/875+N+Michigan+Ave,+Chicago,+IL+60611"},
+    {type:"D",label:"Theory",sub:"Bar sportif",ville:"Chicago",maps:"https://www.google.com/maps/search/9+W+Hubbard+St,+Chicago,+IL+60654"},
+  ]},
+  {n:3,date:"Lun 20 juil.",title:"Chicago -> Saint-Louis",overnight:"Saint-Louis (Missouri)",driveMiles:300,coords:[38.627,-90.1994],steps:[
+    {type:"R",label:"Panneaux depart route 66",ville:"Chicago",maps:"https://www.google.com/maps/search/122+S+Michigan+Ave,+Chicago,+IL+60603",trajet:"1h"},
+    {type:"R",label:"Gemini Giant",sub:"Photo panneau et statuts",ville:"Wilmington",maps:"https://www.google.com/maps/search/201+Bridge+St,+Wilmington,+IL+60481",trajet:"30 min"},
+    {type:"R",label:"Amblers Texaco Gas Station",sub:"Station essence vintage",ville:"Dwight",maps:"https://www.google.com/maps/search/W+Wauponsie+St,+Dwight,+IL+60420",trajet:"15 min"},
+    {type:"R",label:"Odell Standard Oil Gas Station",sub:"Station essence vintage",ville:"Odell",maps:"https://www.google.com/maps/search/400+S+West+St,+Odell,+IL+60460",trajet:"13 min"},
+    {type:"R",label:"Fresques et musee Route 66",ville:"Pontiac",maps:"https://www.google.com/maps/search/18700+Old+Rte+66,+Pontiac,+IL+61764",trajet:"1h36"},
+    {type:"DE",label:"Old Log Cabin",ville:"Pontiac",maps:"https://www.google.com/maps/search/18700+Old+Rte+66,+Pontiac,+IL+61764"},
+    {type:"R",label:"Lincoln Home National Historic Site",sub:"Maison de Lincoln",ville:"Springfield",maps:"https://www.google.com/maps/search/413+S+8th+St,+Springfield,+IL+62701",trajet:"1h28"},
+    {type:"DI",label:"Cozy Dog Drive In",ville:"Springfield",maps:"https://www.google.com/maps/search/2935+S+6th+St,+Springfield,+IL+62703"},
+    {type:"R",label:"Chain of Rocks Bridge",sub:"Pont mythique",ville:"Saint Louis",maps:"https://www.google.com/maps/search/Chain+of+Rocks+Bridge,+Illinois"},
+    {type:"D",label:"Chava's Mexican Restaurant",ville:"Saint Louis",maps:"https://www.google.com/maps/search/925+Geyer+Ave,+St.+Louis,+MO+63104"},
+    {type:"A",label:"Gateway Arch",sub:"Visite au sommet 200m",ville:"Saint Louis",maps:"https://www.google.com/maps/search/St.+Louis+MO+63102",prix:"19$",horaires:"9h20-16h40",resa:"https://www.gatewayarch.com"},
+  ]},
+  {n:4,date:"Mar 21 juil.",title:"Saint-Louis -> Springfield (MO)",overnight:"Springfield (Missouri)",driveMiles:289,coords:[37.209,-93.2923],steps:[
+    {type:"R",label:"Meramec Caverns",sub:"Visite caverne",ville:"Missouri",maps:"https://www.google.com/maps/search/1135+Hwy+W,+Sullivan,+MO+63080",trajet:"30 min",prix:"34$",duree:"80 min",horaires:"9h30-19h30",resa:"https://www.gmerameccaves.com"},
+    {type:"DE",label:"Missouri Hick Barbecue",ville:"Cuba",maps:"https://www.google.com/maps/search/913+E+Washington+Blvd,+Cuba,+MO+65453"},
+    {type:"R",label:"Uranus Fudge Factory",sub:"Magasin de bonbons gigantesque",ville:"St Robert",maps:"https://www.google.com/maps/search/14400+State+Hwy+Z,+St+Robert,+MO+65584",trajet:"30 min"},
+    {type:"R",label:"Munger Moss Motel",sub:"Motel vintage typique",ville:"Lebanon",maps:"https://www.google.com/maps/search/1336+E+Wyomissing+Ave,+Lebanon,+MO+65536"},
+    {type:"R",label:"Route 66 Museum",sub:"Musee route 66 – gratuit",ville:"Lebanon",maps:"https://www.google.com/maps/search/915+S+Jefferson+Ave,+Lebanon,+MO+65536",horaires:"8h-20h"},
+    {type:"R",label:"Gary's Gay Parita",sub:"Lieu authentique",ville:"Ash Grove",maps:"https://www.google.com/maps/search/11119+Old+Rte+66,+Ash+Grove,+MO+65604",trajet:"50 min"},
+    {type:"DI",label:"Cheddar's Scratch Kitchen",ville:"Springfield MO",maps:"https://www.google.com/maps/search/1900+E+Primrose+St,+Springfield,+MO+65804"},
+    {type:"D",label:"Skinny Homes Saloon",ville:"Springfield MO",maps:"https://www.google.com/maps/search/3321+N+Battlefield+Rd,+Springfield,+MO+65807"},
+  ]},
+  {n:5,date:"Mer 22 juil.",title:"Missouri -> Kansas -> Oklahoma City",overnight:"Oklahoma City",driveMiles:217,coords:[35.4676,-97.5164],steps:[
+    {type:"R",label:"Galena: Cars on the Route",sub:"Reproduction voiture CARS",ville:"Galena",maps:"https://www.google.com/maps/search/119+N+Main+St,+Galena,+KS+66739",trajet:"1h22"},
+    {type:"R",label:"Chelsea Motel",sub:"Vieux motel historique",ville:"Chelsea",maps:"https://www.google.com/maps/search/185-199+OK-66,+Chelsea,+OK+74016",trajet:"3h30"},
+    {type:"R",label:"Round Barn",sub:"Grande spectaculaire de 1898",ville:"Arcadia",maps:"https://www.google.com/maps/search/2229+W+Hwy+Blvd,+Arcadia,+OK+73004",info:"gratuit / Dons",horaires:"10h-17h"},
+    {type:"R",label:"Stockyards City",sub:"Magasins, restaurants, station-service",ville:"Oklahoma City",maps:"https://www.google.com/maps/search/Stockyards+City,+Oklahoma+City,+OK",trajet:"20 min"},
+    {type:"R",label:"National Cowboy & Western Heritage Museum",ville:"Oklahoma City",maps:"https://www.google.com/maps/search/1700+NE+63rd+St,+Oklahoma+City,+OK+73111",prix:"25$",horaires:"10h-17h",resa:"https://nationalcowboymuseum.org"},
+    {type:"DE",label:"Toby Keith's I Love This Bar & Grill",ville:"Oklahoma City",maps:"https://www.google.com/maps/search/320+Johnny+Bench+Dr,+Oklahoma+City,+OK+73104"},
+    {type:"DI",label:"Fuzzy's Taco Shop",ville:"Oklahoma City",maps:"https://www.google.com/maps/search/208+Johnny+Bench+Dr,+Oklahoma+City,+OK+73104"},
+    {type:"D",label:"COWBOYS OKC",ville:"Oklahoma City",maps:"https://www.google.com/maps/search/2+E+Sheridan+Ave,+Oklahoma+City,+OK+73105"},
+  ]},
+  {n:6,date:"Jeu 23 juil.",title:"Oklahoma -> Texas -> Amarillo",overnight:"Amarillo (Texas)",driveMiles:260,coords:[35.222,-101.8313],steps:[
+    {type:"R",label:"U-Drop Inn Cafe",sub:"Lieu emblematique route 66",ville:"Shamrock",maps:"https://www.google.com/maps/search/105+E+12th+St,+Shamrock,+TX+79079",trajet:"1h19"},
+    {type:"R",label:"Slug Bug Ranch",sub:"Exposition Coccinelles Volkswagen",ville:"Amarillo",maps:"https://www.google.com/maps/search/1415+Sunrise+Dr,+Amarillo,+TX+79118"},
+    {type:"R",label:"Visite Amarillo a pied",ville:"Amarillo"},
+    {type:"DI",label:"The Big Texan Steak Ranch",ville:"Amarillo",maps:"https://www.google.com/maps/search/7701+I-40,+Amarillo,+TX+79118"},
+    {type:"A",label:"Bowling",ville:"Amarillo"},
+  ]},
+  {n:7,date:"Ven 24 juil.",title:"Texas -> Nouveau-Mexique -> Santa Fe",overnight:"Santa Fe (Nouveau-Mexique)",driveMiles:285,coords:[35.687,-105.9378],steps:[
+    {type:"R",label:"Cadillac Ranch",sub:"Sculpture monumentale",ville:"Amarillo",maps:"https://www.google.com/maps/search/13651+I-40+Frontage+Rd,+Amarillo,+TX+79124",trajet:"25min"},
+    {type:"R",label:"Mama Jo's Pies & Sweets",sub:"Boulangerie tarte typique",ville:"Vega",maps:"https://www.google.com/maps/search/502+E+Main+St,+Vega,+TX+79092",trajet:"1h"},
+    {type:"R",label:"Milburn-Price Culture Museum",sub:"Visite guidee musee",ville:"Vega",maps:"https://www.google.com/maps/search/1005+Vine+St,+Vega,+TX+79092"},
+    {type:"R",label:"TeeHee Curios",sub:"Boutique cadeaux",ville:"Tucumcari",maps:"https://www.google.com/maps/search/502+E+Elk+Rd,+Tucumcari,+NM+88401"},
+    {type:"R",label:"Blue Swallow Motel",sub:"Motel vintage historique",ville:"Tucumcari",maps:"https://www.google.com/maps/search/815+E+Tucumcari+Blvd,+Tucumcari,+NM+88401"},
+    {type:"R",label:"Blue Hole",sub:"Baignade naturelle 17 deg",ville:"Santa Rosa",maps:"https://www.google.com/maps/search/1085+Blue+Hole+Rd,+Santa+Rosa,+NM+88435",trajet:"1h30"},
+    {type:"R",label:"Chimayo",ville:"Nouveau-Mexique",maps:"https://www.google.com/maps/search/Chimayo,+NM",trajet:"30 min"},
+    {type:"R",label:"Visite Pecos National Historical park",ville:"Santa Fe",maps:"https://www.google.com/maps/search/2905+Camino+Rd,+Santa+Fe,+NM+87505"},
+    {type:"R",label:"Shopping downtown Cowboy – Boot Barn",ville:"Santa Fe",maps:"https://www.google.com/maps/search/2020+Cerrillos+Rd,+Santa+Fe,+NM+87505"},
+    {type:"DE",label:"La Choza Restaurant",ville:"Santa Fe",maps:"https://www.google.com/maps/search/905+Alarid+St,+Santa+Fe,+NM+87505"},
+    {type:"DI",label:"VINYA Tasting Room",sub:"Restaurant espagnol produits Bio",ville:"Santa Fe",maps:"https://www.google.com/maps/search/329+W+San+Francisco+St,+Santa+Fe,+NM+87501"},
+    {type:"D",label:"Floristore – Bar Jazz",ville:"Santa Fe",maps:"https://www.google.com/maps/search/200+Burro+Aly,+Santa+Fe,+NM+87501"},
+  ]},
+  {n:8,date:"Sam 25 juil.",title:"Santa Fe -> Albuquerque -> Gallup",overnight:"Gallup (Nouveau-Mexique)",driveMiles:220,coords:[35.5281,-108.7426],steps:[
+    {type:"R",label:"Le bureau de Saul Goodman",ville:"Albuquerque",maps:"https://www.google.com/maps/search/9800+Montgomery+Blvd+NE,+Albuquerque"},
+    {type:"R",label:"Maison de Walter White – Car Wash",ville:"Albuquerque",maps:"https://www.google.com/maps/search/9516+Snow+Heights+Circle+NE,+Albuquerque"},
+    {type:"R",label:"Albuquerque Down Town",sub:"Visite a pied",ville:"Albuquerque",maps:"https://www.google.com/maps/search/1009+Marquette+Ave+NW,+Albuquerque,+NM+87102"},
+    {type:"A",label:"The Candy Lady",sub:"Boutique Breaking Bad Old Town",ville:"Albuquerque",maps:"https://www.google.com/maps/search/424+San+Felipe+St+NW,+Albuquerque,+NM+87104"},
+    {type:"DE",label:"The Breaking ABQ",ville:"Albuquerque",maps:"https://www.google.com/maps/search/1400+Central+Ave+SE,+Albuquerque,+NM+87106"},
+    {type:"R",label:"Visite Acoma Pueblo",sub:"Plus ancien site Americain habite",ville:"Acoma Pueblo",maps:"https://www.google.com/maps/search/1+Sky+Pueblo+Rd,+Acoma+Pueblo,+NM+87034"},
+    {type:"R",label:"Coucher du soleil – Red Rock Park",ville:"Gallup",maps:"https://www.google.com/maps/search/640+Outlaw+Rd,+Church+Rock,+NM+87311",trajet:"1h30"},
+    {type:"DI",label:"El Rancho Restaurant",ville:"Gallup",maps:"https://www.google.com/maps/search/1000+E+Hwy+66,+Gallup,+NM+87301"},
+    {type:"T",label:"Ne pas oublier: courses pour le pic-nic du lendemain",color:"orange"},
+  ]},
+  {n:9,date:"Dim 26 juil.",title:"Gallup -> Petrified Forest -> Holbrook",overnight:"Holbrook (Arizona)",driveMiles:140,coords:[34.9,-110.159],steps:[
+    {type:"R",label:"Parc national de Petrified Forest",sub:"Itineraire en voiture avec arrets",ville:"Holbrook",maps:"https://www.google.com/maps/search/Petrified+Forest+Rd,+Holbrook,+AZ+86025",prix:"25$ / vehicule",horaires:"8h-17h",resa:"https://www.nps.gov/pefo/index.htm"},
+    {type:"DI",label:"Butterfield Stage House",ville:"Holbrook",maps:"https://www.google.com/maps/search/609+W+Hopi+Dr,+Holbrook,+AZ+86025"},
+    {type:"A",label:"Hubert's Corner Store",ville:"Holbrook",maps:"https://www.google.com/maps/search/404+Navajo+Blvd,+Holbrook,+AZ+86025"},
+    {type:"D",label:"Empty Pockets Saloon",ville:"Holbrook",maps:"https://www.google.com/maps/search/2210+Navajo+Blvd,+Holbrook,+AZ+86025"},
+    {type:"T",label:"Ne pas oublier: courses pour le pic-nic du lendemain",color:"orange"},
+  ]},
+  {n:10,date:"Lun 27 juil.",title:"Holbrook -> Winslow -> Sedona -> Flagstaff",overnight:"Flagstaff (Arizona)",driveMiles:120,coords:[35.1983,-111.6513],steps:[
+    {type:"R",label:"Meteor Crater Natural Landmark",sub:"Cratere de meteorite",ville:"Winslow",maps:"https://www.google.com/maps/search/I-20+Exit+233,+Winslow,+AZ+86047",trajet:"2h",prix:"1$ / vehicule"},
+    {type:"R",label:"Sedona Chamber of Commerce Visitor Center",ville:"Sedona",maps:"https://www.google.com/maps/search/331+Forest+Rd,+Sedona,+AZ+86336",prix:"1$ / vehicule",horaires:"8h05-17h"},
+    {type:"A",label:"Randonnee dans le Parc",sub:"Balade Sedona 4,3 km – 1h a 1h30",ville:"Sedona",maps:"https://www.google.com/maps/search/Sedona+AZ+86336"},
+    {type:"A",label:"Sedona Airport Overlook",sub:"Vue coucher de soleil 19h34",ville:"Sedona",maps:"https://www.google.com/maps/search/546+Airport+Rd,+Sedona,+AZ+86336",prix:"1$ / vehicule"},
+    {type:"DI",label:"Flintstones",ville:"Flagstaff",maps:"https://www.google.com/maps/search/2370+S+Beulah+Blvd,+Flagstaff,+AZ+86001"},
+    {type:"D",label:"Chardon Garden Restaurant",sub:"Restaurant et billard",ville:"Flagstaff",maps:"https://www.google.com/maps/search/2220+S+Milton+Rd,+Flagstaff,+AZ+86001"},
+  ]},
+  {n:11,date:"Mar 28 juil.",title:"Flagstaff -> Grand Canyon -> Kingman",overnight:"Kingman (Arizona)",driveMiles:282,coords:[35.1894,-114.053],steps:[
+    {type:"T",label:"Ne pas oublier: courses pour le pic-nic du lendemain",color:"orange"},
+    {type:"R",label:"Grand Canyon National Parc",sub:"Lever de soleil – South Rim",ville:"Grand Canyon",maps:"https://www.google.com/maps/search/Grand+Canyon+Village,+AZ+86023",trajet:"1h20",prix:"15$ / vehicule"},
+    {type:"R",label:"Williams – pause cafe",ville:"Williams",maps:"https://www.google.com/maps/search/Williams,+AZ+86046",trajet:"1h"},
+    {type:"R",label:"Seligman – Delgadillo's Snow Cap",ville:"Seligman",maps:"https://www.google.com/maps/search/22830+Historic+Route+66,+Seligman,+AZ+86337",trajet:"35 min"},
+    {type:"DI",label:"Rutherford's 66 Family Diner",ville:"Kingman",maps:"https://www.google.com/maps/search/2011+E+Andy+Devine+Ave,+Kingman,+AZ+86401"},
+    {type:"D",label:"The Khoeler Saloon",sub:"Saloon et billard",ville:"Kingman",maps:"https://www.google.com/maps/search/4020+Stockton+Hill+Rd,+Kingman,+AZ+86409"},
+  ]},
+  {n:12,date:"Mer 29 juil.",title:"Kingman -> Las Vegas",overnight:"Las Vegas (Nevada)",driveMiles:105,coords:[36.1699,-115.1398],steps:[
+    {type:"R",label:"Panneau Welcome Las Vegas",ville:"Las Vegas",maps:"https://www.google.com/maps/search/5100+Las+Vegas+Blvd+S,+Las+Vegas,+NV+89119",trajet:"1h45"},
+    {type:"R",label:"Cornhello Coffee House Las Vegas",sub:"Petit Dejeuner",ville:"Las Vegas",maps:"https://www.google.com/maps/search/3255+Las+Vegas+Blvd+S,+Las+Vegas,+NV+89109"},
+    {type:"R",label:"Visite du Strip – Caesars Palace & Bellagio",ville:"Las Vegas",maps:"https://www.google.com/maps/search/Caesars+Palace,+Las+Vegas,+NV+89109"},
+    {type:"A",label:"Detente piscine a l'hotel"},
+    {type:"T",label:"Faire les courses pour le pique-nique du lendemain",color:"orange"},
+    {type:"A",label:"Pool party Hotel Wynn",sub:"Contact Brandon +1 702 759 65 93",ville:"Las Vegas",maps:"https://www.google.com/maps/search/3131+Las+Vegas+Blvd+S,+Las+Vegas,+NV+89109",prix:"11$"},
+  ]},
+  {n:13,date:"Jeu 30 juil.",title:"Excursion Death Valley (aller-retour)",overnight:"Las Vegas (Nevada)",driveMiles:230,coords:[36.5054,-117.0794],steps:[
+    {type:"R",label:"Zabriskie Point",sub:"Point de vue au lever du soleil 5h42",ville:"Death Valley CA",maps:"https://www.google.com/maps/search/Zabriskie+Point,+Death+Valley,+California",trajet:"1h50"},
+    {type:"R",label:"Badwater Basin",sub:"Point le plus bas d'Amerique du Nord",ville:"Death Valley CA",maps:"https://www.google.com/maps/search/Badwater+Basin,+Death+Valley,+California",trajet:"25 min"},
+    {type:"R",label:"Artist's Palette",sub:"Montagnes colorees",ville:"Death Valley CA",maps:"https://www.google.com/maps/search/Death+Valley+National+Park,+California",trajet:"20 min"},
+    {type:"R",label:"Dante's View",sub:"Vue panoramique incontournable",ville:"Death Valley CA",maps:"https://www.google.com/maps/search/Dante+View+Road,+Death+Valley,+California",trajet:"30 min"},
+    {type:"A",label:"Stratosphere Tower",sub:"Rooftop bar gratuit au 107e etage",ville:"Las Vegas",maps:"https://www.google.com/maps/search/2000+Las+Vegas+Blvd+S,+Las+Vegas,+NV+89104",prix:"100 euros",resa:"https://www.thestrat.com"},
+  ]},
+  {n:14,date:"Ven 31 juil.",title:"Las Vegas -> Los Angeles",overnight:"Los Angeles",driveMiles:270,coords:[34.0195,-118.4912],steps:[
+    {type:"R",label:"Universal Studio",ville:"Los Angeles",trajet:"4h"},
+    {type:"A",label:"Venice Walk + Plage",ville:"Los Angeles",maps:"https://www.google.com/maps/search/Venice+Beach,+Los+Angeles"},
+    {type:"R",label:"Visite Santa Monica",sub:"Coucher de soleil 19h03",ville:"Los Angeles"},
+    {type:"DI",label:"North Italia",sub:"Restaurant italien Santa Monica",ville:"Los Angeles",maps:"https://www.google.com/maps/search/1442+2nd+St,+Santa+Monica,+CA+90401"},
+  ]},
+  {n:15,date:"Sam 1er aout",title:"Restitution vehicules et retour",overnight:"Los Angeles",driveMiles:0,coords:[33.9416,-118.4085],steps:[
+    {type:"A",label:"Restitution des vehicules a l'aeroport de L.A.",info:"Hertz Airport LAX – verifier les vouchers, etre a l'heure."},
+  ]},
+];
+
+function saveData(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function loadData(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+var bookings=loadData("r66-bookings")||{};
+var dayNotes=loadData("r66-notes")||{};
+
+function tc(t){if(t==="R")return"#2255A4";if(t==="DE"||t==="DI")return"#2A7D5A";if(t==="D")return"#5A3A7A";if(t==="A")return"#C1392B";if(t==="T")return t==="orange"?"#E0A23B":"#E0A23B";return"#7A90AA";}
+function tl(t){if(t==="R")return"Etape";if(t==="DE")return"Dejeuner";if(t==="DI")return"Diner";if(t==="D")return"Sortie";if(t==="A")return"A voir";if(t==="T")return"Reminder";return t;}
+function mapsIcon(color){return'<svg width="13" height="13" viewBox="0 0 24 24" stroke="'+color+'" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function buildStep(s){
+  var isMeal=(s.type==="DE"||s.type==="DI"||s.type==="D");
+  var bc=s.type==="T"?(s.color==="orange"?"#E0A23B":"#7A50C0"):tc(s.type);
+  var bg=s.type==="T"?"rgba(224,162,59,0.1)":"rgba(255,255,255,0.02)";
+  var h='<div class="step" style="border-left-color:'+bc+';background:'+bg+';">';
+  h+='<div class="step-top"><span class="step-type" style="color:'+bc+';">'+tl(s.type)+'</span>';
+  h+='<span class="step-label">'+esc(s.label);
+  if(isMeal&&s.ville) h+='<span class="step-city"> — '+esc(s.ville)+'</span>';
+  if(s.maps) h+=' <button class="maps-btn" onclick="window.open(\''+s.maps+'\',\'_blank\')">'+mapsIcon("#E0A23B")+'</button>';
+  h+='</span></div>';
+  if(s.sub) h+='<div class="step-sub">'+esc(s.sub)+'</div>';
+  if(s.info) h+='<div class="step-info">'+esc(s.info)+'</div>';
+  var tags="";
+  if(s.prix) tags+='<span class="tag tag-prix">'+esc(s.prix)+'</span>';
+  if(s.duree) tags+='<span class="tag tag-duree">'+esc(s.duree)+'</span>';
+  if(s.horaires) tags+='<span class="tag tag-horaires">'+esc(s.horaires)+'</span>';
+  if(s.resa) tags+='<button class="tag tag-resa" onclick="window.open(\''+s.resa+'\',\'_blank\')">Reserver</button>';
+  if(tags) h+='<div class="step-tags">'+tags+'</div>';
+  h+='</div>';
+  return h;
+}
+
+function buildLeg(t){
+  return'<div class="travel-leg"><div class="travel-line"></div><svg width="13" height="13" viewBox="0 0 24 24" stroke="#7A90AA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="travel-time">'+t+'</span></div>';
+}
+
+function buildGmapsBtn(day){
+  var pts=[];
+  day.steps.forEach(function(s){
+    if(!s.maps||["R","A","DE","DI","D"].indexOf(s.type)<0)return;
+    var m=s.maps.match(/search\/(.+)$/);
+    var p=m?decodeURIComponent(m[1]):(s.label+(s.ville?", "+s.ville:""));
+    if(p)pts.push(p);
+  });
+  if(pts.length<2)return"";
+  var url="https://www.google.com/maps/dir/"+pts.map(function(p){return encodeURIComponent(p);}).join("/");
+  return'<button class="gmaps-day-btn" onclick="window.open(\''+url+'\',\'_blank\')">'
+    +mapsIcon("#80A8E0")
+    +'<span style="flex:1">Recap itineraire de la journee — Google Maps GPS</span>'
+    +'<svg width="13" height="13" viewBox="0 0 24 24" stroke="#80A8E0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+    +'</button>';
+}
+
+function buildHotelCard(n){
+  var h=HOTELS[n];
+  if(!h)return"";
+  return'<div class="hotel-card">'
+    +'<div class="hotel-info">'
+    +'<div class="hotel-label">&#127968; Hotel de la nuit</div>'
+    +'<div class="hotel-name">'+esc(h.name)+'</div>'
+    +'<div class="hotel-addr">'+esc(h.address)+'</div>'
+    +'</div>'
+    +'<button class="hotel-btn" onclick="window.open(\''+h.maps+'\',\'_blank\')">'+mapsIcon("#80A8E0")+' Maps</button>'
+    +'</div>';
+}
+
+function buildBookings(n){
+  var list=bookings[n]||[];
+  var cnt=list.length>0?'<span class="badge-count">'+list.length+'</span>':"";
+  var tot=list.reduce(function(s,b){var v=parseFloat(String(b.prix||"").replace(",","."));return s+(isNaN(v)?0:v);},0);
+  var totStr=list.length>0?'<span style="font-size:11px;color:#7A90AA;font-family:Oswald,sans-serif;font-weight:600;">Total: '+tot.toFixed(2)+' USD</span>':"";
+  var h='<div style="margin-top:14px;border:1px solid #2E4060;border-radius:4px;overflow:hidden;">';
+  h+='<button class="bookings-toggle" onclick="toggleBook('+n+',this)">';
+  h+='<div style="display:flex;align-items:center;gap:8px;"><span style="font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A90AA;font-weight:700;">Reservations prestataires</span>'+cnt+'</div>';
+  h+='<div style="display:flex;align-items:center;gap:10px;">'+totStr+'<svg width="16" height="16" viewBox="0 0 24 24" stroke="#7A90AA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>';
+  h+='</button>';
+  h+='<div class="bookings-body" id="bb-'+n+'">';
+  if(list.length===0)h+='<p style="font-size:13px;color:#7A90AA;font-style:italic;margin-bottom:10px;">Aucun prestataire enregistre.</p>';
+  list.forEach(function(b,i){
+    var sc=b.statut==="accepte"?"#2A7D5A":b.statut==="refuse"?"#C1392B":"#E0A23B";
+    h+='<div class="booking-row" style="border-left:4px solid '+sc+';">';
+    h+='<div class="grid2"><div><label class="lbl">Prestataire</label><input type="text" value="'+esc(b.prestataire)+'" onchange="updBook('+n+','+i+',\'prestataire\',this.value)"/></div>';
+    h+='<div><label class="lbl">Prestation</label><input type="text" value="'+esc(b.prestation)+'" onchange="updBook('+n+','+i+',\'prestation\',this.value)"/></div></div>';
+    h+='<div class="grid2"><div><label class="lbl">Email</label><input type="email" value="'+esc(b.email||"")+'" onchange="updBook('+n+','+i+',\'email\',this.value)"/></div>';
+    h+='<div><label class="lbl">Tel</label><input type="tel" value="'+esc(b.tel||"")+'" onchange="updBook('+n+','+i+',\'tel\',this.value)"/></div></div>';
+    h+='<div class="grid3"><div><label class="lbl">Type</label><select onchange="updBook('+n+','+i+',\'contact\',this.value)">';
+    ["Mail","Formulaire","Telephone","WhatsApp","Autre"].forEach(function(o){h+='<option'+(b.contact===o?" selected":"")+'>'+o+'</option>';});
+    h+='</select></div><div><label class="lbl">Prix</label><input type="text" value="'+esc(b.prix||"")+'" onchange="updBook('+n+','+i+',\'prix\',this.value)"/></div>';
+    h+='<div><label class="lbl">Statut</label><select onchange="updBook('+n+','+i+',\'statut\',this.value)" style="color:'+sc+';font-weight:600;">';
+    [{v:"attente",l:"En attente"},{v:"accepte",l:"Acceptee"},{v:"refuse",l:"Refusee"}].forEach(function(o){h+='<option value="'+o.v+'"'+(b.statut===o.v?" selected":"")+'>'+o.l+'</option>';});
+    h+='</select></div></div>';
+    h+='<div style="display:flex;justify-content:flex-end;"><button class="btn-del" onclick="delBook('+n+','+i+')">Supprimer</button></div></div>';
+  });
+  h+='<button class="btn-add" onclick="addBook('+n+')">+ Ajouter un prestataire</button>';
+  h+='</div></div>';
+  return h;
+}
+
+function renderDays(){
+  var c=document.getElementById("days-container");
+  var html="";
+  DAYS.forEach(function(d){
+    var rs=d.steps.filter(function(s){return s.type==="R";});
+    var ms=d.steps.filter(function(s){return s.type==="DE"||s.type==="DI"||s.type==="D";});
+    var os=d.steps.filter(function(s){return s.type==="A"||s.type==="T";});
+    html+='<div class="day-card" id="dc-'+d.n+'">';
+    html+='<button class="day-header" onclick="toggleDay('+d.n+')">';
+    html+='<div class="shield"><div class="shield-lbl">JOUR</div><div class="shield-num">'+d.n+'</div></div>';
+    html+='<div class="day-meta"><div class="day-date">'+d.date+'</div><div class="day-title">'+d.title+'</div>';
+    html+='<div style="margin-top:6px;"><span class="badge" style="background:#2A7D5A;">Nuit: '+d.overnight+'</span>';
+    if(d.driveMiles>0)html+='<span class="badge" style="background:#2255A4;">'+d.driveMiles+' miles</span>';
+    html+='</div></div>';
+    html+='<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+    html+='</button>';
+    html+='<div class="day-body" id="db-'+d.n+'">';
+    html+=buildHotelCard(d.n);
+    if(rs.length>0){html+='<div class="section-head">Itineraire & etapes</div>';rs.forEach(function(s,i){html+=buildStep(s);if(i<rs.length-1&&rs[i+1].trajet)html+=buildLeg(rs[i+1].trajet);});}
+    if(ms.length>0){html+='<div class="section-head">Repas & sorties</div>';ms.forEach(function(s){html+=buildStep(s);});}
+    if(os.length>0){html+='<div class="section-head">A voir / A faire</div>';os.forEach(function(s){html+=buildStep(s);});}
+    html+=buildGmapsBtn(d);
+    html+=buildBookings(d.n);
+    html+='<div class="dbd-head">Day by day – notes & retours</div>';
+    html+='<textarea onchange="saveNote('+d.n+',this.value)" placeholder="Recommandations, retours d\'experience...">'+(dayNotes[d.n]?esc(dayNotes[d.n]):"")+'</textarea>';
+    html+='</div></div>';
+  });
+  c.innerHTML=html;
+}
+
+function toggleDay(n){
+  var b=document.getElementById("db-"+n);
+  var c=document.getElementById("dc-"+n);
+  var ch=c.querySelector(".chevron");
+  if(b.classList.contains("open")){b.classList.remove("open");ch.style.transform="";}
+  else{b.classList.add("open");ch.style.transform="rotate(180deg)";}
+}
+function toggleBook(n,btn){var b=document.getElementById("bb-"+n);b.classList.toggle("open");}
+function addBook(n){if(!bookings[n])bookings[n]=[];bookings[n].push({prestataire:"",prestation:"",email:"",tel:"",contact:"Mail",prix:"",statut:"attente"});saveData("r66-bookings",bookings);renderDays();document.getElementById("bb-"+n).classList.add("open");document.getElementById("db-"+n).classList.add("open");}
+function updBook(n,i,f,v){if(!bookings[n]||!bookings[n][i])return;bookings[n][i][f]=v;saveData("r66-bookings",bookings);}
+function delBook(n,i){if(!bookings[n])return;bookings[n].splice(i,1);saveData("r66-bookings",bookings);renderDays();document.getElementById("bb-"+n).classList.add("open");document.getElementById("db-"+n).classList.add("open");}
+function saveNote(n,v){dayNotes[n]=v;saveData("r66-notes",dayNotes);}
+
+function showTab(name){
+  document.querySelectorAll(".tab-pane").forEach(function(el){el.classList.remove("active");});
+  document.querySelectorAll(".nav-tab").forEach(function(el){el.classList.remove("active");});
+  document.getElementById("tab-"+name).classList.add("active");
+  var map={"conseils":0,"programme":1,"carte":2,"pratique":3};
+  document.querySelectorAll(".nav-tab")[map[name]].classList.add("active");
+  if(name==="carte")renderMap();
+}
+
+var mZ=1,mP={x:0,y:0},mD=null,mA=0;
+var DC={1:[41.8781,-87.6298],2:[41.8781,-87.6298],3:[38.627,-90.1994],4:[37.209,-93.2923],5:[35.4676,-97.5164],6:[35.222,-101.8313],7:[35.687,-105.9378],8:[35.5281,-108.7426],9:[34.9,-110.159],10:[35.1983,-111.6513],11:[35.1894,-114.053],12:[36.1699,-115.1398],13:[36.5054,-117.0794],14:[34.0195,-118.4912],15:[33.9416,-118.4085]};
+function proj(lat,lon){return[(lon+125)*50,(43-lat)*50];}
+
+function renderMap(){
+  var svg=document.getElementById("map-svg");
+  svg.setAttribute("viewBox",mP.x+" "+mP.y+" "+(2200/mZ)+" "+(700/mZ));
+  var SL=[{n:"ILLINOIS",c:[40,-89.3]},{n:"MISSOURI",c:[38.3,-92.5]},{n:"OKLAHOMA",c:[35.4,-97.8]},{n:"TEXAS",c:[33.5,-101.5]},{n:"NEW MEXICO",c:[34.4,-106]},{n:"ARIZONA",c:[34.2,-112]},{n:"NEVADA",c:[38.5,-116.8]},{n:"CALIFORNIA",c:[36,-119.5]}];
+  var pts=DAYS.map(function(d){var c=DC[d.n]||[36,-100];return proj(c[0],c[1]);});
+  var pd=pts.map(function(p,i){return(i===0?"M ":"L ")+p[0]+" "+p[1];}).join(" ");
+  var sl=SL.map(function(s){var p=proj(s.c[0],s.c[1]);return'<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" font-size="22" font-family="Oswald,sans-serif" font-weight="600" fill="#2E4060" opacity=".9">'+s.n+'</text>';}).join("");
+  var ci=DAYS.map(function(d,i){var p=pts[i];var ia=i===mA;return'<g onclick="selDay('+i+')" style="cursor:pointer"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(ia?18:11)+'" fill="'+(ia?"#E0A23B":"#2A7D5A")+'" stroke="#fff" stroke-width="'+(ia?3:1.5)+'"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="14" font-family="Oswald,sans-serif" font-weight="700" fill="#13202F">'+d.n+'</text></g>';}).join("");
+  svg.innerHTML='<rect x="-500" y="-500" width="3500" height="2000" fill="#0D1820"/><path d="M 0,150 C 100,80 400,40 700,60 C 1000,20 1400,10 1700,60 C 1950,90 2150,180 2180,300 C 2200,400 2150,480 2050,520 C 2000,560 1950,600 1900,650 C 1800,700 1650,690 1550,640 C 1450,660 1350,640 1280,600 C 1150,650 1000,640 900,580 C 750,620 600,600 500,540 C 350,560 200,500 100,400 C 30,320 -20,230 0,150 Z" fill="#1A2B3C" stroke="#2E4060" stroke-width="2"/>'+sl+'<path d="'+pd+'" fill="none" stroke="#C1392B" stroke-width="4" stroke-dasharray="14 10" stroke-linecap="round"/>'+ci;
+  svg.onwheel=function(e){e.preventDefault();mZ=Math.min(4,Math.max(.6,mZ+(e.deltaY>0?-.1:.1)));renderMap();};
+  svg.onpointerdown=function(e){mD={x:e.clientX,y:e.clientY,px:mP.x,py:mP.y};svg.setPointerCapture(e.pointerId);};
+  svg.onpointermove=function(e){if(!mD)return;mP.x=mD.px-(e.clientX-mD.x)/mZ;mP.y=mD.py-(e.clientY-mD.y)/mZ;renderMap();};
+  svg.onpointerup=function(){mD=null;};
+  var d=DAYS[mA];
+  var mc=HOTELS[d.n];
+  document.getElementById("map-day-card").innerHTML=
+    '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">'
+    +'<div class="shield"><div class="shield-lbl">JOUR</div><div class="shield-num">'+d.n+'</div></div>'
+    +'<div><div style="font-size:12px;color:#7A90AA;font-family:Oswald,sans-serif;text-transform:uppercase;">'+d.date+'</div><div style="font-size:16px;font-weight:600;">'+d.title+'</div></div></div>'
+    +(mc?'<div style="font-size:13px;color:#80A8E0;margin-bottom:8px;">&#127968; '+esc(mc.name)+'</div>':"")
+    +'<div class="flex-end"><button class="btn-nav"'+(mA===0?" disabled":"")+'onclick="selDay(Math.max(0,mA-1));renderMap()">Precedent</button>'
+    +'<button class="btn-nav"'+(mA===DAYS.length-1?" disabled":"")+'onclick="selDay(Math.min('+(DAYS.length-1)+',mA+1));renderMap()">Suivant</button></div>';
+}
+function selDay(i){mA=i;}
+function resetMap(){mZ=1;mP={x:0,y:0};renderMap();}
+
+renderDays();
+</script>
+</body>
+</html>
